@@ -1,4 +1,4 @@
-# Zeffy (zeffy)
+# Zeffy
 
 <!-- API-EVANGELIST-PROVENANCE:BEGIN -->
 > ### About this repository
@@ -64,102 +64,129 @@
 > Full detail: **[Where this data comes from](https://apievangelist.com/about/where-our-data-comes-from)**
 <!-- API-EVANGELIST-PROVENANCE:END -->
 
-Zeffy is a 100% free fundraising platform for nonprofits (formerly Simplyk, based in Montreal) - donation forms, event ticketing, peer-to-peer campaigns, memberships, e-commerce, and donor management - with no platform fees, no transaction fees, and no credit-card fees. Zeffy is funded entirely by optional tips left by donors at checkout. It exposes a **free public REST API** that gives organization admins **read-only** access to their **Payments**, **Contacts**, and **Campaigns** data, plus outbound **webhooks** that POST payment details to a configured URL when a payment is completed.
+Zeffy is a 100% free fundraising platform for nonprofits - donation forms, event ticketing, peer-to-peer campaigns, memberships, e-commerce, and donor management - with no platform, transaction, or credit-card fees, funded entirely by optional tips from donors. Zeffy exposes a free public REST API that gives organization admins read-only access to their Payments, Contacts, and Campaigns data (base https://api.zeffy.com/api/v1), authenticated with a per-organization API key sent as a Bearer token, plus outbound webhooks that POST payment details to a configured URL when a payment is completed. Zeffy also integrates via Zapier, QuickBooks, and WordPress.
 
-**APIs.json:** [https://raw.githubusercontent.com/api-evangelist/zeffy/refs/heads/main/apis.yml](https://raw.githubusercontent.com/api-evangelist/zeffy/refs/heads/main/apis.yml)
+**Areas:** Fundraising · Non-Profit · Donations · Payments · Donor Management · Free · Webhook
 
-## Access Model
+## Zeffy on APIs.io
 
-- **Base URL:** `https://api.zeffy.com/api/v1`
-- **Auth:** Per-organization API key generated under **Settings → Integrations**, sent as `Authorization: Bearer YOUR_API_KEY`.
-- **Read-only:** You can pull data out but cannot create or modify records through the API.
-- **Pagination:** Cursor-based (`has_more`, `next_cursor`).
-- **Rate limit:** 100 requests per minute per API key (HTTP `429` on exceed). HTTPS only.
+Everything profiled for Zeffy is published on APIs.io rather than in this repository. Start at the provider page — **[apis.io/providers/zeffy/](https://apis.io/providers/zeffy/)** — or go straight to one of the APIs or properties below.
 
-The list endpoints (`GET /payments`, `GET /contacts`, `GET /campaigns`), base URL, Bearer auth, cursor pagination, and rate limit are confirmed from Zeffy's public documentation. The get-by-id paths and per-resource query parameters in the OpenAPI are **honestly modeled** from documented capabilities (looking up a specific payment, looking up a person by ID or email, filtering payments by currency/status/type/contact/campaign/date range), not copied from the interactive reference, which requires a Zeffy account.
+### APIs (4)
 
-## Pricing
+- [Zeffy Webhooks](https://apis.io/apis/zeffy/zeffy-webhooks/) — Outbound webhooks configured under Settings then Integrations. When a payment is completed, Zeffy sends an HTTP POST with the full payment details to the…
+- [Zeffy Campaigns API](https://apis.io/apis/zeffy/zeffy-campaigns-api/) — Donation forms, events, and other campaign types.
+- [Zeffy Contacts API](https://apis.io/apis/zeffy/zeffy-contacts-api/) — An organization's donors and supporters.
+- [Zeffy Payments API](https://apis.io/apis/zeffy/zeffy-payments-api/) — An organization's transactions and donations.
 
-Zeffy is **100% free** for nonprofits - no platform, transaction, or credit-card fees, and no per-request API charges. Zeffy sustains itself through **optional donor tips** at checkout (on average roughly 2 of 3 donors leave a tip). There are no paid API tiers.
+### Published properties
 
-## Tags
+Each property below is a page on APIs.io carrying the machine-readable artifact and what it says.
 
-- Fundraising
-- Nonprofit
-- Donations
-- Payments
-- Donor Management
-- Free
-- Webhooks
+#### MCP servers (1)
 
-## Timestamps
+Model Context Protocol servers that expose the API to agents.
 
-- **Created:** 2026-07-05
-- **Modified:** 2026-07-05
+- [zeffy](https://apis.io/servers/zeffy/zeffy/)
 
-## APIs
+#### Agentic access (1)
 
-### Zeffy Payments API
+Which operations an agent can call, which act, and which need a human in the loop.
 
-Read-only access to an organization's transactions. List all payments or look up a specific payment, filtering by currency, status, type (online, manual, or imported), contact, campaign, or date range. Each payment includes line items, refund details, buyer info, and a link to the tax receipt.
+- [Zeffy Agentic Access](https://apis.io/agentic-access/zeffy/zeffy-agentic-access/)
 
-- **Human URL:** [https://support.zeffy.com/get-started-with-the-zeffy-api-yourg](https://support.zeffy.com/get-started-with-the-zeffy-api-yourg)
-- **Base URL:** `https://api.zeffy.com/api/v1`
+#### Collections (3)
 
-#### Properties
+Postman and Open Collection request collections.
 
-- [Documentation](https://www.zeffy.com/integration/api)
-- [API Reference](https://support.zeffy.com/get-started-with-the-zeffy-api-yourg)
-- [OpenAPI](openapi/zeffy-openapi.yml) — [OpenAPI Specification](https://spec.openapis.org/oas/latest.html)
+- [Zeffy Public Campaigns API](https://apis.io/collections/zeffy/open-zeffy-campaigns-api/)
+- [Zeffy Public Campaigns Contacts API](https://apis.io/collections/zeffy/open-zeffy-contacts-api/)
+- [Zeffy Public Campaigns Payments API](https://apis.io/collections/zeffy/open-zeffy-payments-api/)
 
-### Zeffy Contacts API
+#### Security (2)
 
-Read-only access to an organization's donor and supporter list. Retrieve the full contact list or look up a specific person by ID or email. Each contact includes giving history, total contributions, address, and communication preferences.
+Authentication, trust centre, and vulnerability disclosure.
 
-- **Human URL:** [https://support.zeffy.com/get-started-with-the-zeffy-api-yourg](https://support.zeffy.com/get-started-with-the-zeffy-api-yourg)
-- **Base URL:** `https://api.zeffy.com/api/v1`
+- [Zeffy Authentication](https://apis.io/security/zeffy/zeffy-authentication/)
+- [Zeffy Domain Security](https://apis.io/security/zeffy/zeffy-domain-security/)
 
-#### Properties
+#### Plans and pricing (1)
 
-- [Documentation](https://www.zeffy.com/integration/api)
-- [API Reference](https://support.zeffy.com/get-started-with-the-zeffy-api-yourg)
-- [OpenAPI](openapi/zeffy-openapi.yml) — [OpenAPI Specification](https://spec.openapis.org/oas/latest.html)
+Published plans, tiers and prices.
 
-### Zeffy Campaigns API
+- [Zeffy Plans Pricing](https://apis.io/plans/zeffy/zeffy-plans-pricing/)
 
-Read-only access to an organization's donation forms, events, and other campaign types. List campaigns or look up a specific campaign to see titles, descriptions, goals, dates, occurrences, and how much has been raised.
+#### Rate limits (1)
 
-- **Human URL:** [https://support.zeffy.com/get-started-with-the-zeffy-api-yourg](https://support.zeffy.com/get-started-with-the-zeffy-api-yourg)
-- **Base URL:** `https://api.zeffy.com/api/v1`
+Published request limits.
 
-#### Properties
+- [Zeffy Rate Limits](https://apis.io/rate-limits/zeffy/zeffy-rate-limits/)
 
-- [Documentation](https://www.zeffy.com/integration/api)
-- [API Reference](https://support.zeffy.com/get-started-with-the-zeffy-api-yourg)
-- [OpenAPI](openapi/zeffy-openapi.yml) — [OpenAPI Specification](https://spec.openapis.org/oas/latest.html)
+#### FinOps (1)
 
-### Zeffy Webhooks
+What the API costs to run, by operation.
 
-Outbound webhooks configured under **Settings → Integrations**. When a payment is completed, Zeffy sends an HTTP POST with the full payment details to the organization's configured URL, enabling thank-you workflows, CRM/accounting sync, and internal notifications. This is Zeffy-to-consumer HTTP notification, not an inbound API surface.
+- [Zeffy Finops](https://apis.io/finops/zeffy/zeffy-finops/)
 
-- **Human URL:** [https://support.zeffy.com/get-started-with-the-zeffy-api-yourg](https://support.zeffy.com/get-started-with-the-zeffy-api-yourg)
+## Where to find this API
 
-#### Properties
+Links to the company's own pages. This repository publishes no copy of their specifications — the canonical document is theirs and lives at the URLs below.
 
-- [Documentation](https://www.zeffy.com/integration/api)
-- [API Reference](https://support.zeffy.com/get-started-with-the-zeffy-api-yourg)
-
-## Common Properties
-
-- [LinkedIn](https://www.linkedin.com/company/zeffy)
 - [Website](https://www.zeffy.com)
 - [Documentation](https://www.zeffy.com/integration/api)
-- [Plans](plans/zeffy-plans-pricing.yml)
-- [Rate Limits](rate-limits/zeffy-rate-limits.yml)
-- [Fin Ops](finops/zeffy-finops.yml)
 - [Blog](https://www.zeffy.com/blog)
 
-## Maintainers
+## API Evangelist rating
 
-**FN:** Kin Lane
-**Email:** kin@apievangelist.com
+**Kin Score 13.0** — emerging · rubric 0.25.0 · scored 2026-10-23
+
+| Facet | Score |
+|---|---|
+| Discoverability | 68.3 |
+| Contract quality | 0.0 |
+| Contract governance | 0.0 |
+| Operational transparency | 5.3 |
+| Developer ergonomics | 28.6 |
+| Access clarity | 5.3 |
+
+**Agent readiness 52.6** — agent-ready (gated down from agent-native)
+
+| Agent-readiness dimension | Result |
+|---|---|
+| Spec Presence | yes |
+| Agentic Access | derived (partial credit) |
+| Reversibility Documented | na |
+| MCP Server | verified |
+| Auth Clarity | served (partial credit) |
+| Idempotency | na |
+| Error Semantics | — |
+| OpenAPI Examples | — |
+| Rate Limit Signal | derived (partial credit) |
+| Event Surface Described | — |
+| Agent Skills | — |
+| Well Known Catalog | — |
+| Consent Identity | — |
+| Agent Card | — |
+| Dry Run Mode | na |
+| Delegated Identity | served (partial credit) |
+| Protected Resource Metadata | verified |
+| Dynamic Client Registration | yes |
+| Agentic Commerce | — |
+| Pagination Ratio | paginated |
+| Operation Distinctiveness | distinct |
+
+**Regulatory alignment 10.7** — Payments
+
+The rubric is published at [github.com/api-evangelist/kin-score](https://github.com/api-evangelist/kin-score). The per-check breakdown behind these numbers — which checks were earned, partial or missed — along with score history and how this provider compares to its peers, is available at [apis.io/providers/zeffy/](https://apis.io/providers/zeffy/).
+
+## How this profile is made
+
+API Evangelist profiles a company's public API surface the way a developer would find it: the website, developer portal and documentation, the specifications it publishes, its public repositories, and its pricing, status and changelog pages. From that it derives the properties above — contracts split per API, workflows, schemas, collections, governance rules, plans and rate limits — and scores them against the published [Kin Score rubric](https://github.com/api-evangelist/kin-score).
+
+The artifacts are published on [APIs.io](https://apis.io), not in this repository. This repository is the public record for Zeffy: the place to say something is wrong, missing or out of date, and to ask for a re-score or a removal.
+
+## Open an issue
+
+- **Something about this listing** — a wrong description, a missing API, a stale artifact or a question about the rating: [open an issue on this repository](https://github.com/api-evangelist/zeffy/issues/new).
+- **A new API, or one that is not in the catalog yet** — [submit it on APIs.io](https://apis.io/add/).
+- **Anything else** — [the APIs.io inbox](https://github.com/api-search/inbox/issues/new) or [info@apievangelist.com](mailto:info@apievangelist.com).
