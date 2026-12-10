@@ -95,6 +95,23 @@ Which operations an agent can call, which act, and which need a human in the loo
 
 - [Zeffy Agentic Access](https://apis.io/agentic-access/zeffy/zeffy-agentic-access/)
 
+#### JSON Schema (6)
+
+The data models the API reads and writes.
+
+- [Campaign](https://apis.io/schemas/zeffy/zeffy-campaign/)
+- [CampaignList](https://apis.io/schemas/zeffy/zeffy-campaign-list/)
+- [Contact](https://apis.io/schemas/zeffy/zeffy-contact/)
+- [ContactList](https://apis.io/schemas/zeffy/zeffy-contact-list/)
+- [Payment](https://apis.io/schemas/zeffy/zeffy-payment/)
+- [PaymentList](https://apis.io/schemas/zeffy/zeffy-payment-list/)
+
+#### JSON-LD (1)
+
+Linked-data contexts for the provider's vocabulary.
+
+- [Zeffy Context](https://apis.io/jsonld/zeffy/zeffy-context/)
+
 #### Collections (3)
 
 Postman and Open Collection request collections.
@@ -103,12 +120,19 @@ Postman and Open Collection request collections.
 - [Zeffy Public Campaigns Contacts API](https://apis.io/collections/zeffy/open-zeffy-contacts-api/)
 - [Zeffy Public Campaigns Payments API](https://apis.io/collections/zeffy/open-zeffy-payments-api/)
 
-#### Security (2)
+#### Governance rules (1)
+
+Spectral rulesets for the provider's contracts.
+
+- [Zeffy API Rules](https://apis.io/rules/zeffy/zeffy-rules/)
+
+#### Security (3)
 
 Authentication, trust centre, and vulnerability disclosure.
 
 - [Zeffy Authentication](https://apis.io/security/zeffy/zeffy-authentication/)
 - [Zeffy Domain Security](https://apis.io/security/zeffy/zeffy-domain-security/)
+- [Zeffy Vulnerability Disclosure](https://apis.io/security/zeffy/zeffy-vulnerability-disclosure/)
 
 #### Plans and pricing (1)
 
@@ -134,22 +158,26 @@ Links to the company's own pages. This repository publishes no copy of their spe
 
 - [Website](https://www.zeffy.com)
 - [Documentation](https://www.zeffy.com/integration/api)
-- [Blog](https://www.zeffy.com/blog)
+- [Getting started](https://support.zeffy.com/de/general-campaign-setup-q12rm)
+- [Support](https://support.zeffy.com/)
+- [Changelog](https://www.zeffy.com/home/releases)
+- [Blog](https://www.zeffy.com/home/blog)
+- [Terms of service](https://support.zeffy.com/terms-and-conditions-of-use-users-poi4t)
 
 ## API Evangelist rating
 
-**Kin Score 13.0** — emerging · rubric 0.25.0 · scored 2026-10-23
+**Kin Score 13.6** — emerging · rubric 0.30.0 · scored 2026-12-05
 
 | Facet | Score |
 |---|---|
 | Discoverability | 68.3 |
 | Contract quality | 0.0 |
-| Contract governance | 0.0 |
-| Operational transparency | 5.3 |
+| Contract governance | 13.6 |
+| Operational transparency | 4.8 |
 | Developer ergonomics | 28.6 |
-| Access clarity | 5.3 |
+| Access clarity | 4.3 |
 
-**Agent readiness 52.6** — agent-ready (gated down from agent-native)
+**Agent readiness 57.5** — agent-native
 
 | Agent-readiness dimension | Result |
 |---|---|
@@ -159,7 +187,7 @@ Links to the company's own pages. This repository publishes no copy of their spe
 | MCP Server | verified |
 | Auth Clarity | served (partial credit) |
 | Idempotency | na |
-| Error Semantics | — |
+| Error Semantics | verified |
 | OpenAPI Examples | — |
 | Rate Limit Signal | derived (partial credit) |
 | Event Surface Described | — |
@@ -174,8 +202,13 @@ Links to the company's own pages. This repository publishes no copy of their spe
 | Agentic Commerce | — |
 | Pagination Ratio | paginated |
 | Operation Distinctiveness | distinct |
+| MCP Tool Quality | na |
+| Onboarding Descriptor | — |
+| Dns Aid Index | na |
+| Markdown Negotiation | na |
+| Unattended Agent Grants | na |
 
-**Regulatory alignment 10.7** — Payments
+**Regulatory alignment 5.4** — Payments
 
 The rubric is published at [github.com/api-evangelist/kin-score](https://github.com/api-evangelist/kin-score). The per-check breakdown behind these numbers — which checks were earned, partial or missed — along with score history and how this provider compares to its peers, is available at [apis.io/providers/zeffy/](https://apis.io/providers/zeffy/).
 
