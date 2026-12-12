@@ -159,6 +159,7 @@ Links to the company's own pages. This repository publishes no copy of their spe
 - [Website](https://www.zeffy.com)
 - [Documentation](https://www.zeffy.com/integration/api)
 - [Getting started](https://support.zeffy.com/de/general-campaign-setup-q12rm)
+- [API reference](https://www.zeffy.com/llms.txt)
 - [Support](https://support.zeffy.com/)
 - [Changelog](https://www.zeffy.com/home/releases)
 - [Blog](https://www.zeffy.com/home/blog)
